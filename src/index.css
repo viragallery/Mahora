@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+:root {
+  --obsidian: #0b090a;
+  --obsidian-soft: #130f11;
+  --obsidian-elevated: #1b1518;
+  --champagne: #e5b887;
+  --champagne-light: #f6dfc1;
+  --champagne-deep: #b88754;
+  --rosegold: #c9937a;
+  --ivory: #f5efe8;
+  --muted: #b3a498;
+  --glass-bg: rgba(20, 15, 17, 0.62);
+  --glass-border: rgba(229, 184, 135, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    background-color: var(--obsidian);
+    color: var(--ivory);
+    overflow-x: clip;
+  }
+
+  body {
+    font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    background-color: var(--obsidian);
+    color: var(--ivory);
+    overflow-x: clip;
+    line-height: 1.75;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+}
+
+/* Custom cursor enabled only on precise pointer devices */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: text;
+  }
+  body.has-custom-cursor [data-hide-cursor],
+  body.has-custom-cursor [data-hide-cursor] * {
+    cursor: crosshair;
+  }
+}
+
+.font-latin {
+  font-family: "Cormorant Garamond", Georgia, serif;
+}
+
+/* Metallic champagne gold gradient text */
+.gold-text {
+  background: linear-gradient(
+    120deg,
+    #b98856 0%,
+    #f6dfc1 26%,
+    #e5b887 50%,
+    #fff5e4 72%,
+    #c9937a 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-sheen 8s linear infinite;
+}
+
+@keyframes gold-sheen {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 220% center;
+  }
+}
+
+/* Luxury frosted glass surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(29, 22, 25, 0.76) 0%,
+    rgba(13, 10, 12, 0.68) 100%
+  );
+  backdrop-filter: blur(20px) saturate(145%);
+  -webkit-backdrop-filter: blur(20px) saturate(145%);
+  border: 1px solid rgba(229, 184, 135, 0.18);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 243, 224, 0.09);
+}
+
+.glass-pill {
+  background: rgba(17, 12, 14, 0.68);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border: 1px solid rgba(229, 184, 135, 0.22);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Couture double hairline card frame */
+.couture-card {
+  background: linear-gradient(
+    165deg,
+    rgba(28, 21, 24, 0.88) 0%,
+    rgba(14, 10, 12, 0.94) 100%
+  );
+  border: 1px solid rgba(229, 184, 135, 0.16);
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.48),
+    inset 0 1px 0 rgba(255, 242, 222, 0.06);
+}
+
+/* Shimmer hover CTA button */
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(125deg, #d5a06a 0%, #f5dbb7 48%, #c9937a 100%);
+  color: #140e0c;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    filter 0.35s ease;
+  box-shadow:
+    0 10px 30px -8px rgba(229, 184, 135, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.62);
+}
+
+.shimmer-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(135%) skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.68) 50%,
+    transparent 100%
+  );
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.shimmer-btn:hover::before {
+  transform: translateX(-135%) skewX(-22deg);
+}
+
+.shimmer-btn:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 18px 40px -10px rgba(229, 184, 135, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75);
+}
+
+.shimmer-outline {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(229, 184, 135, 0.42);
+  background: rgba(18, 13, 15, 0.54);
+  backdrop-filter: blur(12px);
+  color: #f5efe8;
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shimmer-outline::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(135%) skewX(-22deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(229, 184, 135, 0.25) 50%,
+    transparent 100%
+  );
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.shimmer-outline:hover::before {
+  transform: translateX(-135%) skewX(-22deg);
+}
+
+.shimmer-outline:hover {
+  border-color: rgba(229, 184, 135, 0.85);
+  background: rgba(229, 184, 135, 0.11);
+  transform: translateY(-2px);
+}
+
+/* Subtle metallic logo sweep */
+@keyframes logo-sweep {
+  0% {
+    transform: translateX(-150%);
+  }
+  45%,
+  100% {
+    transform: translateX(190%);
+  }
+}
+
+.animate-logo-sweep {
+  animation: logo-sweep 5.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Image skeleton shimmer */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skeleton-gold {
+  background: linear-gradient(
+    110deg,
+    #140f11 20%,
+    #251b1d 45%,
+    #34251f 55%,
+    #140f11 80%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+/* Seamless infinite luxury marquee (strictly LTR-anchored track so 0 -> -50% never gaps) */
+@keyframes marquee-seamless {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-seamless {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-seamless 38s linear infinite;
+}
+
+.animate-marquee-seamless:hover {
+  animation-play-state: paused;
+}
+
+/* Pulse ring for 3D interactive pins */
+@keyframes hotspot-ping {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  75%,
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+.animate-hotspot-ping {
+  animation: hotspot-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Subtle film grain overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.028;
+  background-image: radial-gradient(rgba(255, 240, 220, 0.55) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+  mix-blend-mode: screen;
+}
+
+/* Custom luxury scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b090a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #b88754, #c9937a);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e5b887;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Soft hairline divider */
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(229, 184, 135, 0.36) 50%,
+    transparent 100%
+  );
+}
